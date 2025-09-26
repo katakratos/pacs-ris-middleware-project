@@ -1,0 +1,125 @@
+openapi: 3.0.0 # Match your app.config['SWAGGER']['openapi'] version
+info:
+  title: My MRIMS_MIDDLEWARE
+  description: API for managing medical imaging data.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api # Adjust host/port as needed
+    description: Local Development Server
+components: # This is for OpenAPI 3.x
+  schemas:
+    Study:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Internal database ID
+        study_instance_uid:
+          type: string
+          description: DICOM Study Instance UID
+          example: "1.2.3.4.5.6.7.8.9.0.12345.67890"
+        study_id:
+          type: string
+          description: DICOM Study ID
+          example: "STUDY001"
+        accession_number:
+          type: string
+          description: DICOM Accession Number
+          example: "ACC12345"
+        study_date:
+          type: string
+          format: date-time
+          description: Date of the study
+        study_time:
+          type: string
+          format: time # Or string if stored as string
+          description: Time of the study
+        study_description:
+          type: string
+          description: Description of the study
+        referring_physician_name:
+          type: string
+          description: Name of the referring physician
+        patient_id:
+          type: string
+          description: ID of the patient
+          example: "P-123"
+      required:
+        - study_instance_uid
+        - patient_id
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Description of the error
+          example: "Une erreur de base de données s'est produite."
+      required:
+        - error
+    StudyDetail:
+      allOf:
+        - $ref: '#/components/schemas/Study'
+        - type: object
+          properties:
+            series_count:
+              type: integer
+              description: Nombre de séries dans l'étude
+            instance_count:
+              type: integer
+              description: Nombre total d'instances dans l'étude
+    Series:
+      type: object
+      properties:
+        series_id:
+          type: integer
+          description: ID interne de la série
+        study_id:
+          type: integer
+          description: ID de l'étude parente
+        series_instance_uid:
+          type: string
+          description: UID unique de la série DICOM
+        modality:
+          type: string
+          description: Modalité (CT, MR, etc.)
+        series_number:
+          type: integer
+          description: Numéro de série
+        series_description:
+          type: string
+          description: Description de la série
+        protocol_name:
+          type: string
+          description: Nom du protocole
+        instance_count:
+          type: integer
+          description: Nombre d'instances dans la série
+    Instance:
+      type: object
+      properties:
+        instance_id:
+          type: integer
+          description: ID interne de l'instance
+        series_id:
+          type: integer
+          description: ID de la série parente
+        sop_instance_uid:
+          type: string
+          description: UID unique de l'instance DICOM
+        instance_number:
+          type: integer
+          description: Numéro d'instance
+        file_path:
+          type: string
+          description: Chemin du fichier DICOM
+        rows:
+          type: integer
+          description: Nombre de lignes de l'image
+        columns:
+          type: integer
+          description: Nombre de colonnes de l'image
+        slice_location:
+          type: number
+          format: float
+          description: Position de la coupe

@@ -1,0 +1,43 @@
+tags:
+  - Patients
+summary: Récupère tous les patients
+description: Récupère la liste de tous les patients enregistrés dans le système.
+responses:
+  200:
+    description: Liste des patients récupérée avec succès
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              patient_id:
+                type: string
+                description: ID du patient
+              nom:
+                type: string
+                description: Nom du patient
+              dob:
+                type: string
+                format: date-time
+                description: Date de naissance du patient (ISO 8601)
+              sexe:
+                type: string
+                description: Sexe du patient
+              ris_patient_id:
+                type: string
+                description: ID RIS du patient
+              pacs_patient_id:
+                type: string
+                description: ID PACS du patient
+  500:
+    description: Erreur interne du serveur
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur

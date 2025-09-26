@@ -1,0 +1,34 @@
+
+  tags:
+    - Studies
+  summary: Récupère les études d'un patient
+  description: Retourne toutes les études associées à un patient spécifique
+  parameters:
+    - name: patient_id
+      in: path
+      required: true
+      description: ID du patient
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Études du patient récupérées avec succès
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+              message:
+                type: string
+                example: "Études du patient récupérées avec succès"
+              data:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Study'
+    '404':
+      description: Patient non trouvé
+    '500':
+      description: Erreur interne du serveur

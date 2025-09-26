@@ -1,0 +1,52 @@
+tags:
+    - Instance
+summary: Récupère toutes les instances d'une série
+parameters:
+    - name: series_uid
+      in: path
+      required: true
+      schema:
+        type: string
+      description: UID de la série
+responses:
+    200:
+      description: Instances récupérées avec succès
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              data:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    instance_id:
+                      type: integer
+                    series_id:
+                      type: string
+                    sop_instance_uid:
+                      type: string
+                    instance_number:
+                      type: integer
+                    file_path:
+                      type: string
+                    rows:
+                      type: integer
+                    columns:
+                      type: integer
+                    slice_location:
+                      type: number
+              status_code:
+                type: integer
+    500:
+      description: Erreur lors de la récupération des instances
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string

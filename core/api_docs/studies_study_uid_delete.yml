@@ -1,0 +1,19 @@
+
+  tags:
+    - Studies
+  summary: Supprime une étude
+  description: Supprime une étude et toutes ses données associées (séries et instances)
+  parameters:
+    - name: study_uid
+      in: path
+      required: true
+      description: StudyInstanceUID de l'étude
+      schema:
+        type: string
+  responses:
+    '204':
+      description: Étude supprimée avec succès
+    '404':
+      description: Étude non trouvée
+    '500':
+      description: Erreur interne du serveur

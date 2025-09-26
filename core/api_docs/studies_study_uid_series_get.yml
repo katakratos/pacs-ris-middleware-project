@@ -1,0 +1,52 @@
+tags:
+    - Series
+summary: Récupère toutes les séries d'une étude
+parameters:
+    - name: study_uid
+      in: path
+      required: true
+      schema:
+        type: string
+      description: UID de l'étude
+responses:
+    200:
+      description: Séries récupérées avec succès
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              data:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    series_id:
+                      type: integer
+                    study_id:
+                      type: string
+                    series_instance_uid:
+                      type: string
+                    modality:
+                      type: string
+                    series_number:
+                      type: integer
+                    series_description:
+                      type: string
+                    protocol_name:
+                      type: string
+                    instance_count:
+                      type: integer
+              status_code:
+                type: integer
+    500:
+      description: Erreur lors de la récupération des séries
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string

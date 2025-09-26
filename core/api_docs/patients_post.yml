@@ -1,0 +1,64 @@
+tags:
+  - Patients
+summary: Crée un nouveau patient
+consumes:
+  - application/json
+parameters:
+  - in: body
+    name: body
+    required: true
+    schema:
+      type: object
+      required:
+        - nom
+        - dob
+        - sexe
+      properties:
+        nom:
+          type: string
+          example: "Dupont"
+        dob:
+          type: string
+          format: date
+          example: "1990-01-01"
+        sexe:
+          type: string
+          enum: [M, F, Autre]
+          example: "M"
+        ris_patient_id:
+          type: string
+          example: "RIS12345"
+        pacs_patient_id:
+          type: string
+          example: "PACS67890"
+responses:
+  201:
+    description: Patient créé avec succès
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            patient_id:
+              type: string
+              description: ID du patient
+            nom:
+              type: string
+              description: Nom du patient
+            dob:
+              type: string
+              format: date
+              description: Date de naissance du patient (ISO 8601)
+            sexe:
+              type: string
+              description: Sexe du patient
+            ris_patient_id:
+              type: string
+              description: ID RIS du patient
+            pacs_patient_id:
+              type: string
+              description: ID PACS du patient
+  400:
+    description: Données invalides ou manquantes
+  500:
+    description: Erreur serveur

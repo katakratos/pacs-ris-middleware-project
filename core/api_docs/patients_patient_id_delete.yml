@@ -1,0 +1,33 @@
+tags:
+  - Patients
+summary: Supprime un patient par ID
+description: Supprime un patient spécifique en utilisant son ID.
+parameters:
+  - name: patient_id
+    in: path
+    type: string
+    required: true
+    description: ID du patient à supprimer
+responses:
+  204:
+    description: Patient supprimé avec succès
+  404:
+    description: Patient non trouvé
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur
+  500:
+    description: Erreur interne du serveur
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur

@@ -1,0 +1,30 @@
+tags:
+    - Studies
+summary: Récupère une étude par UID
+description: Retourne les détails d'une étude spécifique par son StudyInstanceUID
+parameters:
+    - name: study_uid
+      in: path
+      required: true
+      description: StudyInstanceUID de l'étude
+      schema:
+        type: string
+responses:
+    '200':
+      description: Étude récupérée avec succès
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+              message:
+                type: string
+              data:
+                $ref: '#/components/schemas/StudyDetail'
+    '404':
+      description: Étude non trouvée
+    '500':
+      description: Erreur interne du serveur

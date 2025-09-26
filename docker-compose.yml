@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  mrims_app:
+    build: .
+    ports:
+      - "5000:5000" # Expose le port de l'application
+    volumes:
+      - ./data:/app/data # Monte un volume pour les données persistantes
+    depends_on:
+      - db
+    restart: always
+    environment:
+      - FLASK_APP=app.py # Nom du fichier principal de l'application Flask
+      - FLASK_ENV=development # Ou production, selon l'environnement
+      - SQLALCHEMY_DATABASE_URI=postgresql://mrims:password@db:5432/mrims # Exemple pour PostgreSQL
+      - LOG_LEVEL=DEBUG
+      - LOG_FILE=/app/logs/mrims.log
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10mb"
+        max-file: "5"
+
+  db:
+    image: postgres:13-alpine # Utilisez une image PostgreSQL légère
+    volumes:
+      - db_data:/var/lib/postgresql/data # Persister les données de la base de données
+    environment:
+      - POSTGRES_USER=mrims
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=mrims
+    expose:
+      - 5432
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10mb"
+        max-file: "5"
+
+volumes:
+  db_data: # Définition du volume pour les données de la base de données

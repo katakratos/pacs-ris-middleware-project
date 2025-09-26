@@ -1,0 +1,59 @@
+
+  tags:
+    - Studies
+  summary: Recherche des études
+  description: Recherche des études basée sur différents critères
+  parameters:
+    - name: patient_id
+      in: query
+      required: false
+      description: ID du patient
+      schema:
+        type: string
+    - name: study_instance_uid
+      in: query
+      required: false
+      description: UID de l'étude
+      schema:
+        type: string
+    - name: accession_number
+      in: query
+      required: false
+      description: Numéro d'accession
+      schema:
+        type: string
+    - name: study_date
+      in: query
+      required: false
+      description: Date de l'étude (YYYY-MM-DD)
+      schema:
+        type: string
+        format: date
+    - name: study_description
+      in: query
+      required: false
+      description: Description de l'étude
+      schema:
+        type: string
+  responses:
+    '200':
+      description: Études trouvées avec succès
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+              message:
+                type: string
+                example: "Études trouvées avec succès"
+              data:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Study'
+    '400':
+      description: Paramètres de recherche invalides
+    '500':
+      description: Erreur interne du serveur

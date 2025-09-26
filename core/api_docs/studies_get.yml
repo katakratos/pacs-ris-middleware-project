@@ -1,0 +1,62 @@
+tags:
+  - Studies
+summary: Récupère toutes les études
+description: Récupère la liste de toutes les études DICOM enregistrées dans le système.
+responses:
+  200:
+    description: Liste des études récupérée avec succès
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              study_id:
+                type: integer
+                description: ID interne de l'étude
+              study_instance_uid:
+                type: string
+                description: UID unique de l'étude DICOM
+              patient_id:
+                type: string
+                description: ID du patient
+              study_id:
+                type: string
+                description: Identifiant de l'étude
+              accession_number:
+                type: string
+                description: Numéro d'accession de l'étude
+              study_date:
+                type: string
+                format: date-time
+                description: Date et heure de l'étude (ISO 8601)
+              study_description:
+                type: string
+                description: Description de l'étude
+              referring_physician_name:
+                type: string
+                description: Nom du médecin référent
+              series_count:
+                type: integer
+                description: Nombre de séries dans l'étude
+              instance_count:
+                type: integer
+                description: Nombre total d'instances dans l'étude
+              created_at:
+                type: string
+                format: date-time
+                description: Date de création de l'enregistrement
+  500:
+    description: Erreur interne du serveur
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur
+            details:
+              type: string
+              description: Détails de l'erreur (optionnel)

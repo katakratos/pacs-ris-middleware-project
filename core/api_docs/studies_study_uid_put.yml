@@ -1,0 +1,55 @@
+tags:
+    - Studies
+summary: Met à jour une étude
+description: Met à jour les informations d'une étude existante
+parameters:
+    - name: study_uid
+      in: path
+      required: true
+      description: StudyInstanceUID de l'étude
+      schema:
+        type: string
+requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            study_id:
+              type: string
+              description: ID de l'étude
+            accession_number:
+              type: string
+              description: Numéro d'accession
+            study_date:
+              type: string
+              format: date-time
+              description: Date de l'étude
+            study_description:
+              type: string
+              description: Description de l'étude
+            referring_physician_name:
+              type: string
+              description: Nom du médecin référent
+responses:
+    '200':
+      description: Étude mise à jour avec succès
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              success:
+                type: boolean
+                example: true
+              message:
+                type: string
+              data:
+                $ref: '#/components/schemas/Study'
+    '404':
+      description: Étude non trouvée
+    '400':
+      description: Données invalides
+    '500':
+      description: Erreur interne du serveur

@@ -1,0 +1,50 @@
+tags:
+  - Patients
+  - Exams
+summary: Récupère les examens d'un patient
+description: Récupère tous les examens associés à un patient spécifique.
+parameters:
+  - name: patient_id
+    in: path
+    type: string
+    required: true
+    description: ID du patient pour lequel récupérer les examens
+responses:
+  200:
+    description: Examens du patient récupérés avec succès
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            type: object
+            properties:
+              exam_id:
+                type: integer
+                description: ID de l'examen
+              patient_id:
+                type: string
+                description: ID du patient
+              exam_code:
+                type: string
+                description: Code de l'examen
+              date:
+                type: string
+                format: date-time
+                description: Date de l'examen (ISO 8601)
+              ris_exam_code:
+                type: string
+                description: Code RIS de l'examen
+              pacs_exam_code:
+                type: string
+                description: Code PACS de l'examen
+  500:
+    description: Erreur interne du serveur
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur

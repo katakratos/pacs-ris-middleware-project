@@ -1,0 +1,57 @@
+tags:
+  - Patients
+summary: Récupère un patient par ID
+description: Récupère un patient spécifique en utilisant son ID.
+parameters:
+  - name: patient_id
+    in: path
+    type: string
+    required: true
+    description: ID du patient à récupérer
+responses:
+  200:
+    description: Patient récupéré avec succès
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            patient_id:
+              type: string
+              description: ID du patient
+            nom:
+              type: string
+              description: Nom du patient
+            dob:
+              type: string
+              format: date-time
+              description: Date de naissance du patient (ISO 8601)
+            sexe:
+              type: string
+              description: Sexe du patient
+            ris_patient_id:
+              type: string
+              description: ID RIS du patient
+            pacs_patient_id:
+              type: string
+              description: ID PACS du patient
+  404:
+    description: Patient non trouvé
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur
+  500:
+    description: Erreur interne du serveur
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              description: Message d'erreur
